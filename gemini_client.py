@@ -12,8 +12,6 @@ api_key = os.getenv("GEMINI_API_KEY")
 client = genai.Client(api_key=api_key)
 
 def analyze_resume(resume_text,job_description):
-
-    print("Resume text received by Gemini:", resume_text)
     
     prompt = f"""
     You are an expert resume reviewer.
