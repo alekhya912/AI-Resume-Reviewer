@@ -1,24 +1,122 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-        <title>AI Resume Reviewer</title>
-    </head>
-    <body>
-        <h1>AI Resume Reviewer</h1>
-        <p>Upload your resume and enter a job description to analyse your profile.</p>
-        
-        <form action="/analyze" method="POST" enctype="multipart/form-data">
-             <h3>Upload Your Resume</h3>
-            <input type="file" name="resume" accept=".pdf" required>
 
-            <h3>Enter Job Description</h3>
-            <textarea name="job_description" rows="10" cols="50"
-                placeholder="Paste the job description here..."
-                required></textarea>
-            <br><br>
-            <button type="submit">Analyse Resume</button>
-        </form>
-        
-    </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Reviewer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✦</span>
+            Resume<span>IQ</span>
+        </div>
+        <div class="nav-label">AI POWERED RESUME ANALYSIS</div>
+    </nav>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-tag">
+                <span>✦</span> SMARTER CAREER DECISIONS
+            </div>
+
+            <h1>
+                Your resume deserves<br>
+                a <span>closer look.</span>
+            </h1>
+
+            <p class="hero-description">
+                Get AI-powered insights into your resume.
+                Discover your strengths, identify skill gaps,
+                and improve your chances of landing the right job.
+            </p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Analyse your resume</h2>
+                    <p>Upload your resume and add the job description below.</p>
+                </div>
+                <div class="ai-icon">✧</div>
+            </div>
+
+            <form action="/analyze" method="POST"
+                  enctype="multipart/form-data">
+
+                <label class="section-label">YOUR RESUME</label>
+
+                <div class="upload-box">
+                    <div class="upload-icon">↑</div>
+                    <h3>Upload your PDF resume</h3>
+                    <p>Select your resume from your device</p>
+
+                    <input
+                        type="file"
+                        name="resume"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+                    <span class="file-note">PDF format only</span>
+                </div>
+
+                <label class="section-label jd-label">
+                    JOB DESCRIPTION
+                </label>
+
+                <textarea
+                    name="job_description"
+                    rows="8"
+                    placeholder="Paste the job description here. Include the responsibilities, required skills and qualifications..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="analyse-button">
+                    Analyse My Resume
+                    <span>→</span>
+                </button>
+
+                <p class="privacy-note">
+                    ✦ Your resume is analysed using AI to generate personalised feedback.
+                </p>
+
+            </form>
+
+        </section>
+
+        <section class="features">
+
+            <div class="feature">
+                <div class="feature-icon">◎</div>
+                <h3>Match Score</h3>
+                <p>Understand how closely your resume matches the role.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⌘</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>Identify the skills you may need to develop.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">✧</div>
+                <h3>AI Suggestions</h3>
+                <p>Get actionable recommendations to improve your resume.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Built with Python, Flask and Google Gemini AI
+    </footer>
+
+</body>
 </html>
